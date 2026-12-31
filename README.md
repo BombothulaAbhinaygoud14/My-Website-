@@ -1,90 +1,51 @@
-# Banking Management System Using Java Collection Framework
+# Ride Booking Management System Using Java Collection Framework
 
-A console-based educational banking application built with Java 17. It demonstrates account management and basic banking operations using the Java Collection Framework.
+Console-based educational Java 17 project.
 
-## Project overview
+## Features
+- Register riders and drivers.
+- List available drivers (sorted by distance).
+- Book rides, view ride details, cancel rides and complete rides.
+- Driver availability is updated after booking, cancellation or completion.
 
-The application allows a user to:
-- Create a savings or current account.
-- Display all accounts and search by account number.
-- Deposit and withdraw money.
-- Transfer money between two accounts.
-- View transaction history for an account.
+## Collections used
+- `HashMap<Integer, Rider>` stores riders.
+- `HashMap<Integer, Driver>` stores drivers.
+- `HashMap<Integer, Ride>` stores ride records.
+- `ArrayList` / `List` build display lists.
 
-This is an in-memory academic demonstration. It is not connected to a real bank and must not be used to store real customer or financial data.
-
-## Technologies
-- Java 17 (JDK 17)
-- `HashMap<Long, BankAccount>` for account lookup by account number.
-- `ArrayList<Transaction>` for transaction history.
-- `ArrayList<BankAccount>` for a sorted display of accounts.
-- Git and GitHub for version control.
-
-## Repository structure
-
+## Project structure
 ```text
-banking-management-system/
+ride-booking-management-system/
 ├── src/
 │   ├── Main.java
-│   ├── BankAccount.java
-│   ├── Transaction.java
-│   └── BankService.java
+│   ├── Rider.java
+│   ├── Driver.java
+│   ├── Ride.java
+│   └── RideBookingService.java
 ├── README.md
 └── .gitignore
 ```
 
-## Requirements
-
-Install JDK 17 or later and verify:
-
+## Compile and run
+Run from the project root:
+```bash
+javac -d out src/*.java
+java -cp out Main
+```
+Check Java:
 ```bash
 java -version
 javac -version
 ```
 
-## Compile and run
+## Fare formula
+Estimated fare = Rs. 40 + (distance in km × Rs. 12). This is a demonstration formula only.
 
-From the project root directory:
-
-```bash
-javac -d out src/*.java
-java -cp out Main
-```
-
-## Menu
-
-```text
-1. Create Account
-2. Display All Accounts
-3. Search Account
-4. Deposit Money
-5. Withdraw Money
-6. Transfer Money
-7. View Transaction History
-0. Exit
-```
-
-## Collection Framework usage
-
-| Collection | Purpose |
-|---|---|
-| `HashMap<Long, BankAccount>` | Stores accounts and finds them by account number |
-| `ArrayList<Transaction>` | Stores each account's transaction history |
-| `ArrayList<BankAccount>` | Builds a sorted list for account display |
-
-## Sample accounts
-
-The program starts with three sample accounts:
-- 1001001 — Abhinay — Savings — Rs. 5,000.00
-- 1001002 — Jahnavi — Current — Rs. 8,500.00
-- 1001003 — Sai Mahitha — Savings — Rs. 12,000.00
+## Sample data
+Two riders and three drivers are preloaded for testing.
 
 ## Limitations
-- Data is stored in memory and is lost when the program exits.
-- No database, authentication, encryption, interest calculation, cheque processing, or real payment integration is included.
-- The sample account holders and balances are demonstration data only.
+Data is held in memory and is lost when the program exits. This demo does not include GPS, maps, online payments, authentication, a database, or real-time tracking.
 
-## Author
-
-B. Abhinay  
-Project: Banking Management System Using Java Collection Framework
+Author: B. Abhinay
